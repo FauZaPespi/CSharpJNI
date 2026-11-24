@@ -3,6 +3,7 @@ using C = PureJNI.Game.GameClasses;
 
 namespace PureJNI.Game
 {
+    
     // EntityPlayerSP (bew), through the Entity (pk) fields.
     public readonly unsafe struct Player
     {

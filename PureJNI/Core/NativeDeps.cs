@@ -3,9 +3,6 @@ using System.Security.Cryptography;
 
 namespace PureJNI.Core
 {
-    // Native DLLs are embedded in PureJNI.dll (see PureJNI.csproj) and extracted here on first use.
-    // The folder name is a hash of the embedded content: a new build never overwrites DLLs that a
-    // previous injection may still hold locked, and an unchanged build reuses the existing files.
     internal static class NativeDeps
     {
         private const string ResourcePrefix = "native.";
@@ -15,7 +12,6 @@ namespace PureJNI.Core
 
         private static readonly string[] Names = { MinHook, CImGui, ImGuiImpl };
 
-        // Extracts every embedded DLL and returns the folder that holds them.
         public static string Extract()
         {
             Assembly assembly = typeof(NativeDeps).Assembly;

@@ -4,5 +4,6 @@ namespace PureJNI.Modules
     {
         Movement,
         Render,
+        Player,
     }
 }

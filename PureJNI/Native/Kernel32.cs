@@ -10,6 +10,22 @@ namespace PureJNI.Native
         [return: MarshalAs(UnmanagedType.Bool)]
         public static partial bool AllocConsole();
 
+        [LibraryImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static partial bool FreeConsole();
+
+        public const int STD_OUTPUT_HANDLE = -11;
+        public const int STD_ERROR_HANDLE = -12;
+        public const uint GENERIC_READ = 0x80000000, GENERIC_WRITE = 0x40000000;
+        public const uint FILE_SHARE_READ = 1, FILE_SHARE_WRITE = 2, OPEN_EXISTING = 3;
+
+        [LibraryImport("kernel32.dll", EntryPoint = "CreateFileW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+        public static partial IntPtr CreateFile(string name, uint access, uint share, IntPtr security, uint disposition, uint flags, IntPtr template);
+
+        [LibraryImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static partial bool SetStdHandle(int stdHandle, IntPtr handle);
+
         [LibraryImport("kernel32.dll", SetLastError = true)]
         public static partial IntPtr CreateThread(IntPtr attributes, nuint stackSize, delegate* unmanaged<IntPtr, uint> start,
             IntPtr parameter, uint creationFlags, out uint threadId);

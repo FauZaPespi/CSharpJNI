@@ -10,7 +10,7 @@ namespace PureJNI.Game
         public static IntPtr MinecraftGetMinecraft, MinecraftGetDebugFps, MinecraftGetSession, MinecraftThePlayer, MinecraftTimer;
         public static IntPtr TimerSpeed;
         public static IntPtr SessionGetUsername;
-        public static IntPtr EntityPosX, EntityPosY, EntityPosZ;
+        public static IntPtr EntityPosX, EntityPosY, EntityPosZ, EntityWidth, EntityHeight;
         public static IntPtr MouseSetGrabbed, MouseIsGrabbed;
 
         private static readonly object InitLock = new();
@@ -41,6 +41,8 @@ namespace PureJNI.Game
                 EntityPosX = Check(Jni.GetFieldID(env, Entity, M.Entity.PosX, M.Entity.PosSig), "Entity.posX", ref ok);
                 EntityPosY = Check(Jni.GetFieldID(env, Entity, M.Entity.PosY, M.Entity.PosSig), "Entity.posY", ref ok);
                 EntityPosZ = Check(Jni.GetFieldID(env, Entity, M.Entity.PosZ, M.Entity.PosSig), "Entity.posZ", ref ok);
+                EntityWidth = Check(Jni.GetFieldID(env, Entity, M.Entity.Width, M.Entity.SizeSig), "Entity.width", ref ok);
+                EntityHeight = Check(Jni.GetFieldID(env, Entity, M.Entity.Height, M.Entity.SizeSig), "Entity.height", ref ok);
                 MouseSetGrabbed = Check(Jni.GetStaticMethodID(env, Mouse, M.LwjglMouse.SetGrabbed, M.LwjglMouse.SetGrabbedSig), "Mouse.setGrabbed", ref ok);
                 MouseIsGrabbed = Check(Jni.GetStaticMethodID(env, Mouse, M.LwjglMouse.IsGrabbed, M.LwjglMouse.IsGrabbedSig), "Mouse.isGrabbed", ref ok);
 

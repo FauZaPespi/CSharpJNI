@@ -79,10 +79,13 @@ namespace PureJNI.Jvm
         public static string? GetString(JniNative.JNIEnv* env, IntPtr jstring)
         {
             if (jstring == IntPtr.Zero) return null;
-            byte* chars = env->functions->GetStringUTFChars((IntPtr)env, jstring, null);
+            // UTF-16 chars, not GetStringUTFChars: Java's "modified UTF-8" encodes characters outside the BMP
+            // (emoji...) as two 3-byte surrogates, which standard UTF-8 decoding turns into garbage.
+            int length = env->functions->GetStringLength((IntPtr)env, jstring);
+            ushort* chars = env->functions->GetStringChars((IntPtr)env, jstring, null);
             if (chars == null) return null;
-            try { return Marshal.PtrToStringUTF8((IntPtr)chars); }
-            finally { env->functions->ReleaseStringUTFChars((IntPtr)env, jstring, chars); }
+            try { return new string((char*)chars, 0, length); }
+            finally { env->functions->ReleaseStringChars((IntPtr)env, jstring, chars); }
         }
 
         public static void DeleteLocalRef(JniNative.JNIEnv* env, IntPtr obj)

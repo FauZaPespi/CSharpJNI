@@ -1,0 +1,15 @@
+2026-12-01T07:59:03.4892452+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Version: 1.4.3+c252b64ad913ea9411fc5d17bfd5580d2d061497
+2026-12-01T07:59:03.5015683+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging mode: asynchronous
+2026-12-01T07:59:03.5022967+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging level: Information
+2026-12-01T07:59:03.5022999+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION CreateBuilderAsync entry time: 07:59:03.475
+2026-12-01T07:59:03.5033045+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION PID: 29632
+2026-12-01T07:59:03.5033178+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime information: win-x64 - .NET 9.0.23
+2026-12-01T07:59:03.5033240+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime location: C:\Program Files\dotnet\shared\Microsoft.NETCore.App\9.0.23\System.Private.CoreLib.dll
+2026-12-01T07:59:03.5033294+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION IsDynamicCodeSupported: True
+2026-12-01T07:59:03.5033315+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Test module: Z:\dev\CSharpJNI\TestPureJNI\bin\Release\net9.0-windows\win-x64\TestPureJNI.dll
+2026-12-01T07:59:03.5033828+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Command line arguments: '--server --diagnostic --diagnostic-verbosity Information --diagnostic-output-directory Z:\dev\CSharpJNI\TestPureJNI\bin\Release\net9.0-windows\win-x64\Log --results-directory Z:\dev\CSharpJNI\PureJNI\TestResults --client-port 59236'
+2026-12-01T07:59:03.5041164+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION TESTINGPLATFORM_DEFAULT_HANG_TIMEOUT: ''
+2026-12-01T07:59:03.5183331+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting RegisterEnvironmentVariablesConfigurationSource: 'True'
+2026-12-01T07:59:03.5204862+00:00 Microsoft.Testing.Platform.Configurations.JsonConfigurationSource+JsonConfigurationProvider INFORMATION Config file 'Z:\dev\CSharpJNI\TestPureJNI\bin\Release\net9.0-windows\win-x64\TestPureJNI.testconfig.json' not found.
+2026-12-01T07:59:03.5213013+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting PlatformExitProcessOnUnhandledException: 'False', config file: False environment variable:  VSTest mode: False
+2026-12-01T07:59:03.6032552+00:00 Microsoft.Testing.Platform.Requests.TestHostTestFrameworkInvoker INFORMATION Test framework UID: 'MSTestExtension' Version: '3.6.4' DisplayName: 'MSTest' Description: 'MSTest Framework for Microsoft Testing Platform'

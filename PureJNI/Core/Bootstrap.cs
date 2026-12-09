@@ -26,7 +26,7 @@ namespace PureJNI.Core
 
         private static void Run()
         {
-            Kernel32.AllocConsole();
+            OpenConsole();
             string dir = ModuleDirectory();
             Log.Info($"PureJNI loaded from {dir}");
 
@@ -49,13 +49,16 @@ namespace PureJNI.Core
             }
             Log.Info("JVM attached, mappings resolved");
 
+            Log.Info("extracting native DLLs");
             string nativeDir = NativeDeps.Extract();
             Log.Info($"native DLLs in {nativeDir}");
             LibraryLoader.CustomLoadFolders.Add(nativeDir);
+            Log.Info("loading MinHook");
             MinHook.Load(Path.Combine(nativeDir, NativeDeps.MinHook));
             NativeLibrary.Load(Path.Combine(nativeDir, NativeDeps.CImGui));
             NativeLibrary.Load(Path.Combine(nativeDir, NativeDeps.ImGuiImpl));
 
+            Log.Info("installing SwapBuffers hook");
             if (!SwapBuffersHook.Install())
                 Log.Error("SwapBuffers hook failed, no menu");
 
@@ -64,6 +67,23 @@ namespace PureJNI.Core
 
             JavaVm.Detach();
             Log.Info("module worker stopped");
+        }
+
+        // Opens a visible console and sends Console output to it.
+        // A launcher (Prism...) starts javaw.exe with CREATE_NO_WINDOW and stdout piped to its log view: the process
+        // then already has a hidden console, AllocConsole fails, and stdout still goes to the launcher's pipe.
+        // So: drop the hidden console, create our own, and point stdout/stderr at it (CONOUT$).
+        private static void OpenConsole()
+        {
+            Kernel32.FreeConsole();
+            Kernel32.AllocConsole();
+            IntPtr conout = Kernel32.CreateFile("CONOUT$", Kernel32.GENERIC_READ | Kernel32.GENERIC_WRITE,
+                Kernel32.FILE_SHARE_READ | Kernel32.FILE_SHARE_WRITE, IntPtr.Zero, Kernel32.OPEN_EXISTING, 0, IntPtr.Zero);
+            if (conout == IntPtr.Zero || conout == new IntPtr(-1)) return;
+            Kernel32.SetStdHandle(Kernel32.STD_OUTPUT_HANDLE, conout);
+            Kernel32.SetStdHandle(Kernel32.STD_ERROR_HANDLE, conout);
+            Console.SetOut(new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true });
+            Console.SetError(new StreamWriter(Console.OpenStandardError()) { AutoFlush = true });
         }
 
         private static string ModuleDirectory()

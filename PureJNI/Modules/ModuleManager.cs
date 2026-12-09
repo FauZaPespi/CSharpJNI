@@ -2,6 +2,7 @@ using PureJNI.Core;
 using PureJNI.Game;
 using PureJNI.Jvm;
 using PureJNI.Modules.Movement;
+using PureJNI.Modules.Player;
 using PureJNI.Modules.Render;
 
 namespace PureJNI.Modules
@@ -12,6 +13,7 @@ namespace PureJNI.Modules
         {
             new TimerModule(),
             new InfoModule(),
+            new HitboxModule(),
         };
 
         private const int TickIntervalMs = 50; 

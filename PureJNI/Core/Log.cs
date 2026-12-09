@@ -11,8 +11,12 @@ namespace PureJNI.Core
         {
             lock (Lock)
             {
-                try { Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] {level} {message}"); }
+                string line = $"[{DateTime.Now:HH:mm:ss}] {level} {message}";
+                try { Console.WriteLine(line); }
                 catch { /* no console: ignore */ }
+                // Also in %TEMP%\PureJNI.log: readable even when the console is hidden or the game froze.
+                try { File.AppendAllText(Path.Combine(Path.GetTempPath(), "PureJNI.log"), line + Environment.NewLine); }
+                catch { /* ignore */ }
             }
         }
     }

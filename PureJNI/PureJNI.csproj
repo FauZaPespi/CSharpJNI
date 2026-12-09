@@ -7,6 +7,12 @@
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
     <PublishAot>True</PublishAot>
     <NativeLib>Shared</NativeLib>
+    <!--
+      No background GC. Inside javaw.exe, the first background GC (triggered by the ~2 MB allocations of
+      NativeDeps.Extract) never completes and the bootstrap thread freezes forever, with no error.
+      Reproduced with the game's JRE (System.load of PureJNI.dll): it hangs with background GC on, works with it off.
+    -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

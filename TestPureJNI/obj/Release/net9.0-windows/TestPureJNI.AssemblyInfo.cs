@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TestPureJNI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b1ab8caa8ebb3040425c06ee9fa878a1e3ef769b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af3ba348250ea6201ff5ff64c10b9898bf353b9d")]
 [assembly: System.Reflection.AssemblyProductAttribute("TestPureJNI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TestPureJNI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

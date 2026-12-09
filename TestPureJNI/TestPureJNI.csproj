@@ -13,6 +13,24 @@
       For more information, visit https://learn.microsoft.com/dotnet/core/testing/unit-testing-platform-integration-dotnet-test#show-failure-per-test
       -->
     <TestingPlatformShowTestsFailure>true</TestingPlatformShowTestsFailure>
+    <!-- The tests load a 64-bit jvm.dll in the test process, like javaw.exe loads PureJNI.dll. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <!-- The .NET 9 apphost enables CET shadow stacks: HotSpot 8 is not compatible and the process fail-fasts (0xC0000409). -->
+    <CETCompat>false</CETCompat>
+  </PropertyGroup>
+
+  <!--
+    JDK 8 used to host a real JVM inside the test process (same JNI table as the game's JRE 1.8.0_51).
+    Override with: dotnet test -p:TestJdkHome=C:\path\to\jdk8
+  -->
+  <PropertyGroup>
+    <TestJdkHome Condition="'$(TestJdkHome)' == ''">$(USERPROFILE)\.jdks\azul-1.8.0_422</TestJdkHome>
+    <JavaFixtureDir>$(MSBuildThisFileDirectory)java</JavaFixtureDir>
+    <JavaClassesDir>$(MSBuildThisFileDirectory)obj\java-classes</JavaClassesDir>
+    <PublishedPureJNI>$(MSBuildThisFileDirectory)..\PureJNI\bin\Release\net8.0\win-x64\publish\PureJNI.dll</PublishedPureJNI>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,5 +43,38 @@
   <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>
+
+  <!--
+    The PureJNI JNI/game code is compiled into the tests from its source files, not through a ProjectReference:
+    no NativeAOT build, no ImGui/MinHook, and no lock on the injected publish\PureJNI.dll.
+  -->
+  <ItemGroup>
+    <Compile Include="..\PureJNI\Jvm\*.cs" Link="PureJNI\Jvm\%(Filename)%(Extension)" />
+    <Compile Include="..\PureJNI\Game\*.cs" Link="PureJNI\Game\%(Filename)%(Extension)" />
+    <Compile Include="..\PureJNI\Core\Log.cs" Link="PureJNI\Core\Log.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="java\**\*.java" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>TestJdkHome</_Parameter1>
+      <_Parameter2>$(TestJdkHome)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>JavaClassesDir</_Parameter1>
+      <_Parameter2>$(JavaClassesDir)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>PublishedPureJNI</_Parameter1>
+      <_Parameter2>$(PublishedPureJNI)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- Compiles the fake obfuscated Minecraft classes (java\*.java) with the JDK 8 javac. -->
+  <Target Name="CompileJavaFixtures" BeforeTargets="Build" Inputs="@(None->WithMetadataValue('Extension', '.java'))" Outputs="$(JavaClassesDir)\ave.class">
+    <Error Condition="!Exists('$(TestJdkHome)\bin\javac.exe')" Text="JDK 8 introuvable : $(TestJdkHome). Passe -p:TestJdkHome=..." />
+    <MakeDir Directories="$(JavaClassesDir)" />
+    <Exec Command="&quot;$(TestJdkHome)\bin\javac.exe&quot; -encoding UTF-8 -d &quot;$(JavaClassesDir)&quot; @(None->WithMetadataValue('Extension', '.java')->'&quot;%(FullPath)&quot;', ' ')" />
+  </Target>
 
 </Project>

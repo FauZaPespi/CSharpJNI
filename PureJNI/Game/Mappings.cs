@@ -28,6 +28,7 @@ namespace PureJNI.Game
         {
             public const string Class = "pk";
             public const string PosX = "s", PosY = "t", PosZ = "u", PosSig = "D";    // double posX/posY/posZ
+            public const string Width = "J", Height = "K", SizeSig = "F";            // float width/height (hitbox)
         }
 
         // LWJGL 2 is not obfuscated.

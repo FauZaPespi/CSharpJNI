@@ -35,5 +35,18 @@ namespace PureJNI.Game
             get => Jni.GetDoubleField(_env, Handle, C.EntityPosZ);
             set => Jni.SetDoubleField(_env, Handle, C.EntityPosZ, value);
         }
+
+        // Hitbox/collision size (Entity.width / Entity.height).
+        public float Width
+        {
+            get => Jni.GetFloatField(_env, Handle, C.EntityWidth);
+            set => Jni.SetFloatField(_env, Handle, C.EntityWidth, value);
+        }
+
+        public float Height
+        {
+            get => Jni.GetFloatField(_env, Handle, C.EntityHeight);
+            set => Jni.SetFloatField(_env, Handle, C.EntityHeight, value);
+        }
     }
 }

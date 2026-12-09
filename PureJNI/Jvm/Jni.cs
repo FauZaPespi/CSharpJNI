@@ -59,10 +59,12 @@ namespace PureJNI.Jvm
         public static int GetIntField(JniNative.JNIEnv* env, IntPtr obj, IntPtr field) => env->functions->GetIntField((IntPtr)env, obj, field);
         public static float GetFloatField(JniNative.JNIEnv* env, IntPtr obj, IntPtr field) => env->functions->GetFloatField((IntPtr)env, obj, field);
         public static double GetDoubleField(JniNative.JNIEnv* env, IntPtr obj, IntPtr field) => env->functions->GetDoubleField((IntPtr)env, obj, field);
+        public static bool GetBooleanField(JniNative.JNIEnv* env, IntPtr obj, IntPtr field) => env->functions->GetBooleanField((IntPtr)env, obj, field) != 0;
 
         public static void SetIntField(JniNative.JNIEnv* env, IntPtr obj, IntPtr field, int v) => env->functions->SetIntField((IntPtr)env, obj, field, v);
         public static void SetFloatField(JniNative.JNIEnv* env, IntPtr obj, IntPtr field, float v) => env->functions->SetFloatField((IntPtr)env, obj, field, v);
         public static void SetDoubleField(JniNative.JNIEnv* env, IntPtr obj, IntPtr field, double v) => env->functions->SetDoubleField((IntPtr)env, obj, field, v);
+        public static void SetBooleanField(JniNative.JNIEnv* env, IntPtr obj, IntPtr field, bool v) => env->functions->SetBooleanField((IntPtr)env, obj, field, v ? (byte)1 : (byte)0);
 
         // ---- calls (no arguments, or one jvalue) ----------------------------------------
 
@@ -70,6 +72,15 @@ namespace PureJNI.Jvm
         public static IntPtr CallStaticObjectMethod(JniNative.JNIEnv* env, IntPtr clazz, IntPtr method) => env->functions->CallStaticObjectMethodA((IntPtr)env, clazz, method, null);
         public static int CallStaticIntMethod(JniNative.JNIEnv* env, IntPtr clazz, IntPtr method) => env->functions->CallStaticIntMethodA((IntPtr)env, clazz, method, null);
         public static bool CallStaticBooleanMethod(JniNative.JNIEnv* env, IntPtr clazz, IntPtr method) => env->functions->CallStaticBooleanMethodA((IntPtr)env, clazz, method, null) != 0;
+
+        public static float CallFloatMethod(JniNative.JNIEnv* env, IntPtr obj, IntPtr method) => env->functions->CallFloatMethodA((IntPtr)env, obj, method, null);
+
+        public static void CallVoidMethod(JniNative.JNIEnv* env, IntPtr obj, IntPtr method, JniNative.jvalue arg)
+            => env->functions->CallVoidMethodA((IntPtr)env, obj, method, &arg);
+
+        // new clazz(args...) through the constructor `ctor` (GetMethodID "<init>").
+        public static IntPtr NewObject(JniNative.JNIEnv* env, IntPtr clazz, IntPtr ctor, JniNative.jvalue* args)
+            => env->functions->NewObjectA((IntPtr)env, clazz, ctor, args);
 
         public static void CallStaticVoidMethod(JniNative.JNIEnv* env, IntPtr clazz, IntPtr method, JniNative.jvalue arg)
             => env->functions->CallStaticVoidMethodA((IntPtr)env, clazz, method, &arg);

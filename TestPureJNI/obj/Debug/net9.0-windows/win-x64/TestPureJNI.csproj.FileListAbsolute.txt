@@ -223,3 +223,14 @@ Z:\dev\CSharpJNI\TestPureJNI\obj\Debug\net9.0-windows\win-x64\refint\TestPureJNI
 Z:\dev\CSharpJNI\TestPureJNI\obj\Debug\net9.0-windows\win-x64\TestPureJNI.pdb
 Z:\dev\CSharpJNI\TestPureJNI\obj\Debug\net9.0-windows\win-x64\TestPureJNI.genruntimeconfig.cache
 Z:\dev\CSharpJNI\TestPureJNI\obj\Debug\net9.0-windows\win-x64\ref\TestPureJNI.dll
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\testhost.dll
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\Microsoft.VisualStudio.TestPlatform.MSTestAdapter.PlatformServices.dll
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\Microsoft.TestPlatform.AdapterUtilities.dll
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\testhost.exe
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\fr\Microsoft.VisualStudio.TestPlatform.MSTest.TestAdapter.resources.dll
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\fr\Microsoft.VisualStudio.TestPlatform.MSTestAdapter.PlatformServices.resources.dll
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\TestPureJNI.exe
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\TestPureJNI.deps.json
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\TestPureJNI.runtimeconfig.json
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\TestPureJNI.dll
+Z:\dev-cache\temp\claude\s\217669047784\scratchpad\b\TestPureJNI.pdb

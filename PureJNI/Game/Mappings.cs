@@ -28,7 +28,27 @@ namespace PureJNI.Game
         {
             public const string Class = "pk";
             public const string PosX = "s", PosY = "t", PosZ = "u", PosSig = "D";    // double posX/posY/posZ
+            public const string PrevPosX = "p", PrevPosY = "q", PrevPosZ = "r";        // double prevPosX/Y/Z
+            public const string LastTickPosX = "P", LastTickPosY = "Q", LastTickPosZ = "R"; // double lastTickPosX/Y/Z
+            public const string MotionX = "v", MotionY = "w", MotionZ = "x";          // double motionX/Y/Z
+            public const string RotationYaw = "y", RotationPitch = "z";              // float rotationYaw/Pitch
+            public const string PrevRotationYaw = "A", PrevRotationPitch = "B";      // float prevRotationYaw/Pitch
             public const string Width = "J", Height = "K", SizeSig = "F";            // float width/height (hitbox)
+            public const string FallDistance = "O", StepHeight = "S";                // float fallDistance/stepHeight
+            public const string OnGround = "C", IsCollidedHorizontally = "D";       // boolean
+            public const string IsCollidedVertically = "E", IsCollided = "F";       // boolean
+            public const string IsDead = "I", NoClip = "T", BoolSig = "Z";            // boolean isDead/noClip
+            public const string TicksExisted = "W", HurtResistantTime = "Z", IntSig = "I"; // int
+            public const string GetEntityBoundingBox = "aR", GetEntityBoundingBoxSig = "()Laug;"; // AxisAlignedBB getEntityBoundingBox()
+            public const string SetEntityBoundingBox = "a", SetEntityBoundingBoxSig = "(Laug;)V"; // void setEntityBoundingBox(AxisAlignedBB)
+            public const string GetEyeHeight = "aS", GetEyeHeightSig = "()F";        // float getEyeHeight()
+        }
+
+        public static class AxisAlignedBB
+        {
+            public const string Class = "aug";
+            public const string MinX = "a", MinY = "b", MinZ = "c", MaxX = "d", MaxY = "e", MaxZ = "f", CoordSig = "D"; // final double
+            public const string Ctor = "<init>", CtorSig = "(DDDDDD)V";             // AxisAlignedBB(x1, y1, z1, x2, y2, z2)
         }
 
         // LWJGL 2 is not obfuscated.

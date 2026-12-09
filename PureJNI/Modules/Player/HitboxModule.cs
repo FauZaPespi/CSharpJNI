@@ -7,8 +7,7 @@ namespace PureJNI.Modules.Player
     {
         private readonly SliderSetting _width;
         private readonly SliderSetting _height;
-        private float _wapplied = float.NaN;
-        private float _happlied = float.NaN;
+        private nint _applied;
 
         public HitboxModule() : base("Hitbox", Category.Player)
         {
@@ -16,23 +15,28 @@ namespace PureJNI.Modules.Player
             _height = Add(new SliderSetting("Height", 0.1f, 5f, 1f));
         }
 
-        protected override void OnTick(Minecraft mc)
+        protected unsafe override void OnTick(Minecraft mc)
         {
-            float width = _width.Value;
-            float height = _height.Value;
-            if (width != _wapplied)
+            double width = _width.Value;
+            double height = _height.Value;
+            
+            double minY = height / 2;
+            double maxY = height / 2;
+            
+            double minX = width / 2;
+            double maxX = width / 2;
+
+            var BBox = AxisAlignedBB.Create(mc.Env, minX, minY, 0.0D, maxX, maxY, 0.0D);
+
+            if (BBox.Handle != _applied)
             {
                 var Player = mc.Player;
                 if (!Player.IsValid) return;
-                Player.Width = width;
-                _wapplied = width;
-            }
-            if (height != _happlied)
-            {
-                var Player = mc.Player;
-                if (!Player.IsValid) return;
-                Player.Height = height;
-                _happlied = height;
+                var Entity = Player.Entity;
+                if (!Entity.IsValid) return;
+                var EBBox = Entity.BoundingBox;
+                EBBox = BBox;
+                _applied = BBox.Handle;
             }
             SetDisplay($"width: {width:F2}");
             SetDisplay($"height: {height:F2}");
@@ -41,10 +45,12 @@ namespace PureJNI.Modules.Player
         protected override void OnDisable(Minecraft mc)
         {
             var Player = mc.Player;
-            if (Player.IsValid) Player.Width = 0.6f;
-            if (Player.IsValid) Player.Height = 1.8f;
-            _wapplied = float.NaN;
-            _happlied = float.NaN;
+            if (!Player.IsValid) return;
+            var Entity = Player.Entity;
+            if (!Entity.IsValid) return;
+            var EBBox = Entity.BoundingBox;
+            EBBox = ; // a finir
+            _applied = float.NaN;
             SetDisplay("");
         }
     }
